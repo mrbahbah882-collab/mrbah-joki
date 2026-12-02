@@ -1,0 +1,62 @@
+// MRBAH Joki — skema database.
+// Provider: PostgreSQL. URL koneksi ada di prisma.config.ts (Prisma 7).
+// Harga di sini adalah harga ESTIMASI standar Pematangsiantar dari situs lama,
+// bukan harga resmi yang sudah dikonfirmasi pemilik — admin bisa mengubahnya
+// dari dashboard (/admin) kapan saja.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  // URL koneksi dipindah ke prisma.config.ts (wajib di Prisma 7).
+}
+
+enum OrderStatus {
+  BARU
+  DIKERJAKAN
+  SELESAI
+  DIBATALKAN
+}
+
+model Service {
+  id            String  @id @default(cuid())
+  slug          String  @unique
+  name          String
+  description   String
+  basePrice     Int
+  perUnitPrice  Int
+  unit          String
+  defaultQty    Int
+  maxQty        Int
+  startingPrice Int
+  sortOrder     Int     @default(0)
+  active        Boolean @default(true)
+  orders        Order[]
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model Order {
+  id             String      @id @default(cuid())
+  code           String      @unique
+  customerName   String
+  waNumber       String
+  serviceId      String
+  service        Service     @relation(fields: [serviceId], references: [id])
+  title          String
+  description    String
+  deadline       DateTime
+  fileUrl        String?
+  quantity       Int
+  speed          String
+  estimatedPrice Int
+  status         OrderStatus @default(BARU)
+  adminNote      String?
+  createdAt      DateTime    @default(now())
+  updatedAt      DateTime    @updatedAt
+
+  @@index([code])
+  @@index([status, createdAt])
+}

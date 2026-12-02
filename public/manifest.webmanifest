@@ -1,0 +1,30 @@
+{
+  "name": "MRBAH Joki",
+  "short_name": "MRBAH Joki",
+  "description": "Joki segala tugas umum mahasiswa \u2014 makalah, PPT, laporan, dan lainnya. Pesan lewat WhatsApp.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#10265c",
+  "theme_color": "#10265c",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
